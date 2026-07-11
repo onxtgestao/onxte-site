@@ -1,0 +1,282 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * ONXT Gestão Condominial — Design System
+ * Palette: White / Off-White #F5F5F2 / Graphite #4A4F55 / Black #222222
+ * Typography: Manrope (loaded via <link> in __root.tsx)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-graphite: var(--graphite);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.25rem;
+
+  /* Core palette (oklch equivalents of the brand hex values) */
+  --background: oklch(1 0 0);                       /* #FFFFFF */
+  --surface: oklch(0.9673 0.0029 106.47);           /* #F5F5F2 off-white */
+  --foreground: oklch(0.2603 0 0);                  /* #222222 */
+  --graphite: oklch(0.4318 0.0123 248.17);          /* #4A4F55 */
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2603 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2603 0 0);
+  --primary: oklch(0.2603 0 0);
+  --primary-foreground: oklch(0.9673 0.0029 106.47);
+  --secondary: oklch(0.9673 0.0029 106.47);
+  --secondary-foreground: oklch(0.2603 0 0);
+  --muted: oklch(0.9673 0.0029 106.47);
+  --muted-foreground: oklch(0.4318 0.0123 248.17);
+  --accent: oklch(0.9673 0.0029 106.47);
+  --accent-foreground: oklch(0.2603 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.9 0.002 106);
+  --input: oklch(0.9 0.002 106);
+  --ring: oklch(0.4318 0.0123 248.17);
+
+  /* Signature effects */
+  --shadow-soft: 0 20px 60px -20px oklch(0.2603 0 0 / 0.12);
+  --shadow-card: 0 8px 30px -8px oklch(0.2603 0 0 / 0.08);
+  --shadow-card-hover: 0 24px 60px -16px oklch(0.2603 0 0 / 0.16);
+  --gradient-dark: linear-gradient(180deg, oklch(0.2603 0 0 / 0.15), oklch(0.2603 0 0 / 0.75));
+  --glass-bg: oklch(1 0 0 / 0.72);
+  --glass-border: oklch(1 0 0 / 0.4);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: auto; /* Lenis owns the scroll */
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01" on;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--foreground);
+    color: var(--surface);
+  }
+}
+
+@utility container-onxt {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: 1.5rem;
+  @media (min-width: 768px) {
+    padding-inline: 3rem;
+  }
+}
+
+/* ---------- Premium buttons ---------- */
+@utility btn-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 1rem 2.25rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition:
+    background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.btn-dark {
+  @apply btn-base;
+  background: var(--foreground);
+  color: var(--surface);
+}
+.btn-dark:hover {
+  background: var(--graphite);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+}
+
+.btn-outline-light {
+  @apply btn-base;
+  border: 1px solid oklch(1 0 0 / 0.45);
+  color: oklch(1 0 0);
+  background: oklch(1 0 0 / 0.06);
+  backdrop-filter: blur(8px);
+}
+.btn-outline-light:hover {
+  background: oklch(1 0 0);
+  color: var(--foreground);
+  transform: translateY(-2px);
+}
+
+.btn-outline-dark {
+  @apply btn-base;
+  border: 1px solid var(--graphite);
+  color: var(--foreground);
+  background: transparent;
+}
+.btn-outline-dark:hover {
+  background: var(--foreground);
+  border-color: var(--foreground);
+  color: var(--surface);
+  transform: translateY(-2px);
+}
+
+.btn-light {
+  @apply btn-base;
+  background: oklch(1 0 0);
+  color: var(--foreground);
+}
+.btn-light:hover {
+  background: var(--surface);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+}
+
+/* ---------- Glass header ---------- */
+.header-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border-bottom: 1px solid oklch(0.2603 0 0 / 0.06);
+}
+
+/* ---------- Cards ---------- */
+.card-premium {
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.5s;
+}
+.card-premium:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: oklch(0.4318 0.0123 248.17 / 0.25);
+}
+
+/* ---------- Fine rule / eyebrow ---------- */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.875rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+.eyebrow::before {
+  content: "";
+  width: 2.5rem;
+  height: 1px;
+  background: var(--graphite);
+  opacity: 0.5;
+}
+
+/* ---------- Custom cursor ---------- */
+@media (pointer: fine) {
+  .onxt-cursor-dot,
+  .onxt-cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    border-radius: 9999px;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+  }
+  .onxt-cursor-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--foreground);
+  }
+  .onxt-cursor-ring {
+    width: 36px;
+    height: 36px;
+    border: 1px solid oklch(0.4318 0.0123 248.17 / 0.5);
+    transition:
+      width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      height 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.3s;
+  }
+  .onxt-cursor-ring.is-hovering {
+    width: 56px;
+    height: 56px;
+    background: oklch(0.4318 0.0123 248.17 / 0.08);
+  }
+}
+@media (pointer: coarse) {
+  .onxt-cursor-dot,
+  .onxt-cursor-ring {
+    display: none;
+  }
+}
+
+/* ---------- Loader ---------- */
+.onxt-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+}
+
+/* ---------- Timeline ---------- */
+.timeline-line {
+  background: linear-gradient(to bottom, transparent, var(--graphite), transparent);
+  opacity: 0.3;
+}
